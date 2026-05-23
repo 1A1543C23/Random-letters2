@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>历史记录</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        #generate-btn {
+            padding: 12px 24px;
+            background: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        #current-letter {
+            font-size: 80px;
+            text-align: center;
+            margin: 30px 0;
+            height: 100px;
+            color: #ea4335;
+        }
+        #history {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .history-item {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px;
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <button id="generate-btn">生成</button>
+    <div id="current-letter">?</div>
+    
+    <h3>生成历史：</h3>
+    <div id="history"></div>
+
+    <script>
+        const letters = [];
+        const btn = document.getElementById('generate-btn');
+        const currentLetter = document.getElementById('current-letter');
+        const history = document.getElementById('history');
+        
+        btn.addEventListener('click', () => {
+            // 生成随机字母
+            const charCode = Math.floor(Math.random() * 26) + 65;
+            const letter = String.fromCharCode(charCode);
+            
+            // 更新当前字母显示
+            currentLetter.textContent = letter;
+            
+            // 保存到历史记录
+            letters.push(letter);
+            updateHistory();
+        });
+
+        function updateHistory() {
+            history.innerHTML = letters
+                .map(l => `<span class="history-item">${l}</span>`)
+                .join('');
+        }
+    </script>
+</body>
+</html>
